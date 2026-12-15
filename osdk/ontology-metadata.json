@@ -1,0 +1,2314 @@
+{
+  "actionTypes": {
+    "assign-cutting-task": {
+      "apiName": "assign-cutting-task",
+      "description": "Assign a cutting task to a specific crew member, validating certification level and availability before scheduling.",
+      "displayName": "Assign Cutting Task",
+      "operations": [
+        {
+          "objectTypeApiName": "CuttingTask",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crewMemberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrewMemberId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationMinutes",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fabricType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FabricType",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledStartTime": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledStartTime",
+          "required": false,
+          "typeClasses": []
+        },
+        "taskDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TaskDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "taskId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TaskId",
+          "required": true,
+          "typeClasses": []
+        },
+        "toolHazardLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToolHazardLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.assign-cutting-task",
+      "status": "ACTIVE"
+    },
+    "complete-cutting-task": {
+      "apiName": "complete-cutting-task",
+      "description": "Mark a cutting task as completed and record actual duration versus estimated duration.",
+      "displayName": "Complete Cutting Task",
+      "operations": [
+        {
+          "objectTypeApiName": "CuttingTask",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crewMemberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrewMemberId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationMinutes",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fabricType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FabricType",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledStartTime": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledStartTime",
+          "required": false,
+          "typeClasses": []
+        },
+        "taskDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TaskDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "taskId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TaskId",
+          "required": true,
+          "typeClasses": []
+        },
+        "toolHazardLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToolHazardLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.complete-cutting-task",
+      "status": "ACTIVE"
+    },
+    "file-safety-report": {
+      "apiName": "file-safety-report",
+      "description": "File a new safety report for a cutting-tool hazard, material-handling concern, or equipment-condition issue.",
+      "displayName": "File Safety Report",
+      "operations": [
+        {
+          "objectTypeApiName": "SafetyReport",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "crewMemberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrewMemberId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hazardCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HazardCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportId",
+          "required": true,
+          "typeClasses": []
+        },
+        "reportedByCrewMemberId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportedByCrewMemberId",
+          "required": true,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.file-safety-report",
+      "status": "ACTIVE"
+    },
+    "place-supply-order": {
+      "apiName": "place-supply-order",
+      "description": "Create a new supply order for fabric or materials needed by a cutting task.",
+      "displayName": "Place Supply Order",
+      "operations": [
+        {
+          "objectTypeApiName": "SupplyOrder",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "expectedDeliveryDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpectedDeliveryDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isFulfilled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFulfilled",
+          "required": false,
+          "typeClasses": []
+        },
+        "materialDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaterialDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "orderDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OrderDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "orderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "quantity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Quantity",
+          "required": true,
+          "typeClasses": []
+        },
+        "taskId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TaskId",
+          "required": false,
+          "typeClasses": []
+        },
+        "unitCost": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "UnitCost",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.place-supply-order",
+      "status": "ACTIVE"
+    },
+    "schedule-tool-maintenance": {
+      "apiName": "schedule-tool-maintenance",
+      "description": "Schedule maintenance for a cutting tool, updating the last maintenance date and blade sharpness score.",
+      "displayName": "Schedule Tool Maintenance",
+      "operations": [
+        {
+          "objectTypeApiName": "CuttingTool",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bladeSharpnessScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BladeSharpnessScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isSafetyCompliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSafetyCompliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastMaintenanceDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastMaintenanceDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "manufacturer": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Manufacturer",
+          "required": true,
+          "typeClasses": []
+        },
+        "taskId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TaskId",
+          "required": false,
+          "typeClasses": []
+        },
+        "toolId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToolId",
+          "required": true,
+          "typeClasses": []
+        },
+        "toolType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToolType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.schedule-tool-maintenance",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isco-7532 under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CrewMember": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "workshop",
+          "cardinality": "ONE",
+          "displayName": "workshop",
+          "foreignKeyPropertyApiName": "workshopId",
+          "linkTypeRid": "ri.CuttingWorkshop.workshop-has-crew-member.CrewMember",
+          "objectTypeApiName": "CuttingWorkshop",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "assignedTasks",
+          "cardinality": "MANY",
+          "displayName": "assignedTasks",
+          "linkTypeRid": "ri.CrewMember.crew-member-assigned-to-task.CuttingTask",
+          "objectTypeApiName": "CuttingTask",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "filedReports",
+          "cardinality": "MANY",
+          "displayName": "filedReports",
+          "linkTypeRid": "ri.CrewMember.crew-member-files-safety-report.SafetyReport",
+          "objectTypeApiName": "SafetyReport",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CrewMember",
+        "datasources": [],
+        "description": "An individual patternmaker or cutter assigned to a garment-cutting workshop, governed by the CutCoordActor.",
+        "displayName": "Crew Member",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "crewMemberId",
+        "properties": {
+          "certificationLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CertificationLevel",
+            "rid": "ri.CrewMember.certificationLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CrewMember.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crewMemberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrewMemberId",
+            "rid": "ri.CrewMember.crewMemberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CrewMember.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CrewMember.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "familyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FamilyName",
+            "rid": "ri.CrewMember.familyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "givenName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GivenName",
+            "rid": "ri.CrewMember.givenName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CrewMember.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hireDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "HireDate",
+            "rid": "ri.CrewMember.hireDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.CrewMember.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "iscoOccupationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IscoOccupationCode",
+            "rid": "ri.CrewMember.iscoOccupationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CrewMember.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CrewMember.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "workshopId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WorkshopId",
+            "rid": "ri.CrewMember.workshopId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CrewMember",
+        "status": "ACTIVE",
+        "titleProperty": "crewMemberId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CuttingTask": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "assignedCrewMember",
+          "cardinality": "ONE",
+          "displayName": "assignedCrewMember",
+          "foreignKeyPropertyApiName": "crewMemberId",
+          "linkTypeRid": "ri.CrewMember.crew-member-assigned-to-task.CuttingTask",
+          "objectTypeApiName": "CrewMember",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "requiredTools",
+          "cardinality": "MANY",
+          "displayName": "requiredTools",
+          "linkTypeRid": "ri.CuttingTask.cutting-task-uses-tool.CuttingTool",
+          "objectTypeApiName": "CuttingTool",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "requiredSupplies",
+          "cardinality": "MANY",
+          "displayName": "requiredSupplies",
+          "linkTypeRid": "ri.CuttingTask.cutting-task-requires-supply.SupplyOrder",
+          "objectTypeApiName": "SupplyOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CuttingTask",
+        "datasources": [],
+        "description": "A scheduled cutting operation assigned to a crew member within a workshop, tracking fabric requirements and tool usage.",
+        "displayName": "Cutting Task",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "taskId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CuttingTask.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crewMemberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrewMemberId",
+            "rid": "ri.CuttingTask.crewMemberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CuttingTask.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedDurationMinutes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedDurationMinutes",
+            "rid": "ri.CuttingTask.estimatedDurationMinutes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CuttingTask.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fabricType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FabricType",
+            "rid": "ri.CuttingTask.fabricType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CuttingTask.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompleted",
+            "rid": "ri.CuttingTask.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledStartTime": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledStartTime",
+            "rid": "ri.CuttingTask.scheduledStartTime",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "taskDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TaskDescription",
+            "rid": "ri.CuttingTask.taskDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "taskId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TaskId",
+            "rid": "ri.CuttingTask.taskId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolHazardLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToolHazardLevel",
+            "rid": "ri.CuttingTask.toolHazardLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CuttingTask.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CuttingTask.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CuttingTask",
+        "status": "ACTIVE",
+        "titleProperty": "taskId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CuttingTool": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "usedByTask",
+          "cardinality": "ONE",
+          "displayName": "usedByTask",
+          "foreignKeyPropertyApiName": "taskId",
+          "linkTypeRid": "ri.CuttingTask.cutting-task-uses-tool.CuttingTool",
+          "objectTypeApiName": "CuttingTask",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CuttingTool",
+        "datasources": [],
+        "description": "A rotary cutter, cutting machine, shear, or similar tool used in garment cutting operations, tracked for safety and maintenance.",
+        "displayName": "Cutting Tool",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "toolId",
+        "properties": {
+          "bladeSharpnessScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BladeSharpnessScore",
+            "rid": "ri.CuttingTool.bladeSharpnessScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CuttingTool.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CuttingTool.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CuttingTool.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CuttingTool.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSafetyCompliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSafetyCompliant",
+            "rid": "ri.CuttingTool.isSafetyCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastMaintenanceDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastMaintenanceDate",
+            "rid": "ri.CuttingTool.lastMaintenanceDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manufacturer": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Manufacturer",
+            "rid": "ri.CuttingTool.manufacturer",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "taskId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TaskId",
+            "rid": "ri.CuttingTool.taskId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToolId",
+            "rid": "ri.CuttingTool.toolId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToolType",
+            "rid": "ri.CuttingTool.toolType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CuttingTool.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CuttingTool.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CuttingTool",
+        "status": "ACTIVE",
+        "titleProperty": "toolId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CuttingWorkshop": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "crewMembers",
+          "cardinality": "MANY",
+          "displayName": "crewMembers",
+          "linkTypeRid": "ri.CuttingWorkshop.workshop-has-crew-member.CrewMember",
+          "objectTypeApiName": "CrewMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CuttingWorkshop",
+        "datasources": [],
+        "description": "A physical garment-cutting workshop facility that houses cutting machines, rotary cutters, shears, and associated equipment.",
+        "displayName": "Cutting Workshop",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "workshopId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CuttingWorkshop.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CuttingWorkshop.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CuttingWorkshop.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "facilityName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FacilityName",
+            "rid": "ri.CuttingWorkshop.facilityName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "floorAreaSquareMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FloorAreaSquareMeters",
+            "rid": "ri.CuttingWorkshop.floorAreaSquareMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CuttingWorkshop.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isOperational": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsOperational",
+            "rid": "ri.CuttingWorkshop.isOperational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastInspectionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastInspectionDate",
+            "rid": "ri.CuttingWorkshop.lastInspectionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxConcurrentCrew": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxConcurrentCrew",
+            "rid": "ri.CuttingWorkshop.maxConcurrentCrew",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CuttingWorkshop.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CuttingWorkshop.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "workshopId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WorkshopId",
+            "rid": "ri.CuttingWorkshop.workshopId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CuttingWorkshop",
+        "status": "ACTIVE",
+        "titleProperty": "workshopId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SafetyReport": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "filedByCrewMember",
+          "cardinality": "ONE",
+          "displayName": "filedByCrewMember",
+          "foreignKeyPropertyApiName": "crewMemberId",
+          "linkTypeRid": "ri.CrewMember.crew-member-files-safety-report.SafetyReport",
+          "objectTypeApiName": "CrewMember",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SafetyReport",
+        "datasources": [],
+        "description": "A record of a cutting-tool hazard, material-handling concern, or equipment-condition issue reported within the workshop.",
+        "displayName": "Safety Report",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "reportId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SafetyReport.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crewMemberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrewMemberId",
+            "rid": "ri.SafetyReport.crewMemberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SafetyReport.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SafetyReport.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SafetyReport.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hazardCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HazardCategory",
+            "rid": "ri.SafetyReport.hazardCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.SafetyReport.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportDate",
+            "rid": "ri.SafetyReport.reportDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportId",
+            "rid": "ri.SafetyReport.reportId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportedByCrewMemberId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportedByCrewMemberId",
+            "rid": "ri.SafetyReport.reportedByCrewMemberId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.SafetyReport.severityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SafetyReport.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SafetyReport.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SafetyReport",
+        "status": "ACTIVE",
+        "titleProperty": "reportId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SupplyOrder": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "fulfillsTask",
+          "cardinality": "ONE",
+          "displayName": "fulfillsTask",
+          "foreignKeyPropertyApiName": "taskId",
+          "linkTypeRid": "ri.CuttingTask.cutting-task-requires-supply.SupplyOrder",
+          "objectTypeApiName": "CuttingTask",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SupplyOrder",
+        "datasources": [],
+        "description": "A procurement order for fabric, thread, or other materials needed for garment-cutting operations.",
+        "displayName": "Supply Order",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "orderId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SupplyOrder.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SupplyOrder.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SupplyOrder.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expectedDeliveryDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpectedDeliveryDate",
+            "rid": "ri.SupplyOrder.expectedDeliveryDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SupplyOrder.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFulfilled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFulfilled",
+            "rid": "ri.SupplyOrder.isFulfilled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "materialDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaterialDescription",
+            "rid": "ri.SupplyOrder.materialDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OrderDate",
+            "rid": "ri.SupplyOrder.orderDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrderId",
+            "rid": "ri.SupplyOrder.orderId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Quantity",
+            "rid": "ri.SupplyOrder.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "taskId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TaskId",
+            "rid": "ri.SupplyOrder.taskId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitCost": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "UnitCost",
+            "rid": "ri.SupplyOrder.unitCost",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SupplyOrder.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SupplyOrder.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SupplyOrder",
+        "status": "ACTIVE",
+        "titleProperty": "orderId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIsco7532",
+    "description": "Ontology for ISCO-08 7532 (Garment and Related Patternmakers and Cutters) covering workshop scheduling, cutting-tool safety, crew management, and supply-chain coordination under a governor-gated actor",
+    "displayName": "Garment Cutting Workshop Scheduling & Logistics Coordination",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-753-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7532
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.garmentcuttingworkshopscheduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7532")
+  (:iri-base "https://itonami.cloud/ns/garment-cutting-workshop-scheduling#")
+
+  (class :garment-cutting-workshop-scheduling/CuttingWorkshop
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-cutting-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :garment-cutting-workshop-scheduling/workshopId)
+    (:required [:garment-cutting-workshop-scheduling/workshopId :garment-cutting-workshop-scheduling/facilityName :garment-cutting-workshop-scheduling/floorAreaSquareMeters :garment-cutting-workshop-scheduling/maxConcurrentCrew :garment-cutting-workshop-scheduling/lastInspectionDate :garment-cutting-workshop-scheduling/isOperational])
+    (:invariant "All state transitions through the CutCoordActor must pass governor approval; unauthorized transitions are rejected.")
+    (:meaning "governor"))
+
+  (class :garment-cutting-workshop-scheduling/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-cutting-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :garment-cutting-workshop-scheduling/crewMemberId)
+    (:required [:garment-cutting-workshop-scheduling/crewMemberId :garment-cutting-workshop-scheduling/givenName :garment-cutting-workshop-scheduling/familyName :garment-cutting-workshop-scheduling/iscoOccupationCode :garment-cutting-workshop-scheduling/certificationLevel :garment-cutting-workshop-scheduling/hireDate :garment-cutting-workshop-scheduling/isActive :garment-cutting-workshop-scheduling/workshopId])
+    (:invariant "A cutting tool with isSafetyCompliant=false must not be assigned to any active CuttingTask.")
+    (:meaning "safety-constraint"))
+
+  (class :garment-cutting-workshop-scheduling/CuttingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-cutting-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :garment-cutting-workshop-scheduling/taskId)
+    (:required [:garment-cutting-workshop-scheduling/taskId :garment-cutting-workshop-scheduling/taskDescription :garment-cutting-workshop-scheduling/fabricType :garment-cutting-workshop-scheduling/estimatedDurationMinutes :garment-cutting-workshop-scheduling/scheduledStartTime :garment-cutting-workshop-scheduling/isCompleted :garment-cutting-workshop-scheduling/toolHazardLevel :garment-cutting-workshop-scheduling/crewMemberId])
+    (:invariant "A CrewMember cannot be assigned to a CuttingTask with toolHazardLevel='high' unless certificationLevel is 'advanced' or 'expert'.")
+    (:meaning "access-control"))
+
+  (class :garment-cutting-workshop-scheduling/CuttingTool
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-cutting-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :garment-cutting-workshop-scheduling/toolId)
+    (:required [:garment-cutting-workshop-scheduling/toolId :garment-cutting-workshop-scheduling/toolType :garment-cutting-workshop-scheduling/manufacturer :garment-cutting-workshop-scheduling/lastMaintenanceDate :garment-cutting-workshop-scheduling/bladeSharpnessScore :garment-cutting-workshop-scheduling/isSafetyCompliant :garment-cutting-workshop-scheduling/taskId])
+    (:invariant "A CuttingTask cannot be scheduled to start before the expectedDeliveryDate of its linked SupplyOrder.")
+    (:meaning "logistics-constraint"))
+
+  (class :garment-cutting-workshop-scheduling/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-cutting-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :garment-cutting-workshop-scheduling/orderId)
+    (:required [:garment-cutting-workshop-scheduling/orderId :garment-cutting-workshop-scheduling/materialDescription :garment-cutting-workshop-scheduling/quantity :garment-cutting-workshop-scheduling/unitCost :garment-cutting-workshop-scheduling/orderDate :garment-cutting-workshop-scheduling/expectedDeliveryDate :garment-cutting-workshop-scheduling/isFulfilled :garment-cutting-workshop-scheduling/taskId])
+    (:invariant "All SafetyReport records are append-only; once filed, they cannot be modified or deleted, only marked as resolved.")
+    (:meaning "audit-integrity"))
+
+  (class :garment-cutting-workshop-scheduling/SafetyReport
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-cutting-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :garment-cutting-workshop-scheduling/reportId)
+    (:required [:garment-cutting-workshop-scheduling/reportId :garment-cutting-workshop-scheduling/hazardCategory :garment-cutting-workshop-scheduling/severityLevel :garment-cutting-workshop-scheduling/reportedByCrewMemberId :garment-cutting-workshop-scheduling/reportDate :garment-cutting-workshop-scheduling/isResolved :garment-cutting-workshop-scheduling/crewMemberId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a cutting-tool hazard, material-handling concern, or equipment-condition issue reported within the workshop."))
+
+  (relation :garment-cutting-workshop-scheduling/workshopHasCrewMember
+    (:from :garment-cutting-workshop-scheduling/CuttingWorkshop)
+    (:to :garment-cutting-workshop-scheduling/CrewMember)
+    (:foreign-key :garment-cutting-workshop-scheduling/workshopId))
+
+  (relation :garment-cutting-workshop-scheduling/crewMemberAssignedToTask
+    (:from :garment-cutting-workshop-scheduling/CrewMember)
+    (:to :garment-cutting-workshop-scheduling/CuttingTask)
+    (:foreign-key :garment-cutting-workshop-scheduling/crewMemberId))
+
+  (relation :garment-cutting-workshop-scheduling/cuttingTaskUsesTool
+    (:from :garment-cutting-workshop-scheduling/CuttingTask)
+    (:to :garment-cutting-workshop-scheduling/CuttingTool)
+    (:foreign-key :garment-cutting-workshop-scheduling/taskId))
+
+  (relation :garment-cutting-workshop-scheduling/cuttingTaskRequiresSupply
+    (:from :garment-cutting-workshop-scheduling/CuttingTask)
+    (:to :garment-cutting-workshop-scheduling/SupplyOrder)
+    (:foreign-key :garment-cutting-workshop-scheduling/taskId))
+
+  (relation :garment-cutting-workshop-scheduling/crewMemberFilesSafetyReport
+    (:from :garment-cutting-workshop-scheduling/CrewMember)
+    (:to :garment-cutting-workshop-scheduling/SafetyReport)
+    (:foreign-key :garment-cutting-workshop-scheduling/crewMemberId))
+
+  (action :garment-cutting-workshop-scheduling/assign-cutting-task
+    (:target :garment-cutting-workshop-scheduling/CuttingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a cutting task to a specific crew member, validating certification level and availability before scheduling."))
+
+  (action :garment-cutting-workshop-scheduling/file-safety-report
+    (:target :garment-cutting-workshop-scheduling/SafetyReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "File a new safety report for a cutting-tool hazard, material-handling concern, or equipment-condition issue."))
+
+  (action :garment-cutting-workshop-scheduling/complete-cutting-task
+    (:target :garment-cutting-workshop-scheduling/CuttingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a cutting task as completed and record actual duration versus estimated duration."))
+
+  (action :garment-cutting-workshop-scheduling/place-supply-order
+    (:target :garment-cutting-workshop-scheduling/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new supply order for fabric or materials needed by a cutting task."))
+
+  (action :garment-cutting-workshop-scheduling/schedule-tool-maintenance
+    (:target :garment-cutting-workshop-scheduling/CuttingTool)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule maintenance for a cutting tool, updating the last maintenance date and blade sharpness score."))
+
+)
