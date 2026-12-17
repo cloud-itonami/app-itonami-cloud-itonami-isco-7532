@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-7532" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-753-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.garmentcuttingworkshopscheduling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco7532" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco7532" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Garment Cutting Workshop Scheduling & Logistics Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 7532 (Garment and Related Patternmakers and Cutters) covering workshop scheduling, cutting-tool safety, crew management, and supply-chain coordination under a governor-gated actor" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/garment-cutting-workshop-scheduling-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-7532 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-7532: cloud-itonami-isco-7532" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco7532ToRepositoryAnchor",
+    "fromObject": "Isco7532SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco7532ToCanonicalParent",
+    "fromObject": "Isco7532SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-7532-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CuttingWorkshop": "workshopId",
-  "CrewMember": "crewMemberId",
-  "CuttingTask": "taskId",
-  "CuttingTool": "toolId",
-  "SupplyOrder": "orderId",
-  "SafetyReport": "reportId"
+  "Isco7532SchemeEntry": "schemeEntryId",
+  "Isco7532ConceptNode": "conceptNodeId",
+  "Isco7532CrosswalkEdge": "crosswalkEdgeId",
+  "Isco7532Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "assign-cutting-task": {
-    "objectType": "CuttingTask",
-    "primaryKey": "taskId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco7532SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "file-safety-report": {
-    "objectType": "SafetyReport",
-    "primaryKey": "reportId"
+  "register-concept-node": {
+    "objectType": "Isco7532ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "complete-cutting-task": {
-    "objectType": "CuttingTask",
-    "primaryKey": "taskId"
-  },
-  "place-supply-order": {
-    "objectType": "SupplyOrder",
-    "primaryKey": "orderId"
-  },
-  "schedule-tool-maintenance": {
-    "objectType": "CuttingTool",
-    "primaryKey": "toolId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco7532CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
