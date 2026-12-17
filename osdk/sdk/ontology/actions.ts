@@ -1,5 +1,3 @@
-export { assignCuttingTask } from './actions/assignCuttingTask.js';
-export { completeCuttingTask } from './actions/completeCuttingTask.js';
-export { fileSafetyReport } from './actions/fileSafetyReport.js';
-export { placeSupplyOrder } from './actions/placeSupplyOrder.js';
-export { scheduleToolMaintenance } from './actions/scheduleToolMaintenance.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

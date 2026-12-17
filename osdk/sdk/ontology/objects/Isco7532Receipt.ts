@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewMember } from './CrewMember.js';
+import type { Isco7532SchemeEntry } from './Isco7532SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CuttingWorkshop {
+export namespace Isco7532Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityName'
-    | 'floorAreaSquareMeters'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastInspectionDate'
-    | 'maxConcurrentCrew'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workshopId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly crewMembers: CrewMember.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7532SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,39 +64,45 @@ export namespace CuttingWorkshop {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityName'
-     */
-    readonly facilityName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FloorAreaSquareMeters'
-     */
-    readonly floorAreaSquareMeters: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaxConcurrentCrew'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxConcurrentCrew: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace CuttingWorkshop {
     /**
      *   property status: active
      *
-     *   display name: 'WorkshopId'
+     *   display name: 'VerifiedAt'
      */
-    readonly workshopId: $PropType['string'];
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CuttingWorkshop, CuttingWorkshop.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7532Receipt, Isco7532Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingWorkshop.Props = keyof CuttingWorkshop.Props,
-  > = $Osdk.Instance<CuttingWorkshop, OPTIONS, K>;
+    K extends keyof Isco7532Receipt.Props = keyof Isco7532Receipt.Props,
+  > = $Osdk.Instance<Isco7532Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingWorkshop.Props = keyof CuttingWorkshop.Props,
+    K extends keyof Isco7532Receipt.Props = keyof Isco7532Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CuttingWorkshop extends $ObjectTypeDefinition {
+export interface Isco7532Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CuttingWorkshop';
-  primaryKeyApiName: 'workshopId';
+  apiName: 'Isco7532Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CuttingWorkshop.ObjectSet;
-    props: CuttingWorkshop.Props;
-    linksType: CuttingWorkshop.Links;
-    strictProps: CuttingWorkshop.StrictProps;
-    requiredProps: 'workshopId';
-    apiName: 'CuttingWorkshop';
-    description: 'A physical garment-cutting workshop facility that houses cutting machines, rotary cutters, shears, and associated equipment.';
-    displayName: 'Cutting Workshop';
+    objectSet: Isco7532Receipt.ObjectSet;
+    props: Isco7532Receipt.Props;
+    linksType: Isco7532Receipt.Links;
+    strictProps: Isco7532Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7532Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7532.';
+    displayName: 'ISCO-7532 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface CuttingWorkshop extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<CrewMember, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7532SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'workshopId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,39 +199,45 @@ export interface CuttingWorkshop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityName'
-       */
-      facilityName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FloorAreaSquareMeters'
-       */
-      floorAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'ReceiptId'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxConcurrentCrew'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxConcurrentCrew: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface CuttingWorkshop extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WorkshopId'
+       *   display name: 'VerifiedAt'
        */
-      workshopId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CuttingWorkshop';
+    rid: 'ri.Isco7532Receipt';
     status: 'ACTIVE';
-    titleProperty: 'workshopId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CuttingWorkshop = {
+export const Isco7532Receipt = {
   type: 'object',
-  apiName: 'CuttingWorkshop',
+  apiName: 'Isco7532Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'workshopId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CuttingWorkshop',
+    rid: 'ri.Isco7532Receipt',
   },
-} satisfies CuttingWorkshop & { internalDoNotUseMetadata: { rid: string } } as CuttingWorkshop;
+} satisfies Isco7532Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7532Receipt;

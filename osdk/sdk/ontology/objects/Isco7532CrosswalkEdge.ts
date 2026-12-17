@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CuttingTask } from './CuttingTask.js';
+import type { Isco7532ConceptNode } from './Isco7532ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CuttingTool {
+export namespace Isco7532CrosswalkEdge {
   export type PropertyKeys =
-    | 'bladeSharpnessScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSafetyCompliant'
-    | 'lastMaintenanceDate'
-    | 'manufacturer'
-    | 'taskId'
-    | 'toolId'
-    | 'toolType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly usedByTask: $SingleLinkAccessor<CuttingTask>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7532ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BladeSharpnessScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bladeSharpnessScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace CuttingTool {
     /**
      *   property status: active
      *
-     *   display name: 'IsSafetyCompliant'
+     *   display name: 'MappingRelation'
      */
-    readonly isSafetyCompliant: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Manufacturer'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly manufacturer: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly taskId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToolId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly toolId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ToolType'
-     */
-    readonly toolType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace CuttingTool {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CuttingTool, CuttingTool.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7532CrosswalkEdge, Isco7532CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingTool.Props = keyof CuttingTool.Props,
-  > = $Osdk.Instance<CuttingTool, OPTIONS, K>;
+    K extends keyof Isco7532CrosswalkEdge.Props = keyof Isco7532CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7532CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingTool.Props = keyof CuttingTool.Props,
+    K extends keyof Isco7532CrosswalkEdge.Props = keyof Isco7532CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CuttingTool extends $ObjectTypeDefinition {
+export interface Isco7532CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CuttingTool';
-  primaryKeyApiName: 'toolId';
+  apiName: 'Isco7532CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CuttingTool.ObjectSet;
-    props: CuttingTool.Props;
-    linksType: CuttingTool.Links;
-    strictProps: CuttingTool.StrictProps;
-    requiredProps: 'toolId';
-    apiName: 'CuttingTool';
-    description: 'A rotary cutter, cutting machine, shear, or similar tool used in garment cutting operations, tracked for safety and maintenance.';
-    displayName: 'Cutting Tool';
+    objectSet: Isco7532CrosswalkEdge.ObjectSet;
+    props: Isco7532CrosswalkEdge.Props;
+    linksType: Isco7532CrosswalkEdge.Links;
+    strictProps: Isco7532CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7532CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7532 concepts to external registries.';
+    displayName: 'ISCO-7532 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface CuttingTool extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedByTask: $ObjectMetadata.Link<CuttingTask, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7532ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'toolId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BladeSharpnessScore'
+       *   display name: 'CanonicalTargetId'
        */
-      bladeSharpnessScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface CuttingTool extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSafetyCompliant'
+       *   display name: 'MappingRelation'
        */
-      isSafetyCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Manufacturer'
+       *   display name: 'RepositoryAnchorId'
        */
-      manufacturer: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'TargetConceptCode'
        */
-      taskId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToolId'
+       *   display name: 'TargetSchemeCode'
        */
-      toolId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ToolType'
-       */
-      toolType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface CuttingTool extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CuttingTool';
+    rid: 'ri.Isco7532CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'toolId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CuttingTool = {
+export const Isco7532CrosswalkEdge = {
   type: 'object',
-  apiName: 'CuttingTool',
+  apiName: 'Isco7532CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'toolId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CuttingTool',
+    rid: 'ri.Isco7532CrosswalkEdge',
   },
-} satisfies CuttingTool & { internalDoNotUseMetadata: { rid: string } } as CuttingTool;
+} satisfies Isco7532CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7532CrosswalkEdge;
